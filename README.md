@@ -23,3 +23,7 @@ tl-greet save --file greeting.txt --name Different --deny-write
 ## Verification
 
 Run `python tests/verify.py --runtime /path/to/thirsty` against a trusted 0.9.25 CLI. The receipts under `evidence/` show the Linux results against the release wheel and tagged source. POSIX interactive testing uses a pseudoterminal.
+
+## License
+
+Code and documentation in this repository are licensed under the [MIT License](LICENSE).
