@@ -1,0 +1,7 @@
+module greeting: governed
+
+import "thirst::env" as env
+
+drink name = env.get("TL_TEMPLATE_REQUEST_NAME", "")
+drink message = "Hello, " + name + "!"
+pour message

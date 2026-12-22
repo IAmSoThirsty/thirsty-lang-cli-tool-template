@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tl-cli-template"
+version = "0.1.0"
+description = "A governed CLI starter using Thirsty-Lang 0.9.25"
+requires-python = ">=3.11"
+dependencies = ["thirsty-lang==0.9.25"]
+readme = "README.md"
+
+[project.scripts]
+tl-greet = "tl_cli_template.__main__:main"
+
+[tool.setuptools.package-data]
+tl_cli_template = ["*.thirsty"]

@@ -1,0 +1,9 @@
+module save_greeting: governed
+
+import "thirst::env" as env
+import "thirst::fs" as fs
+
+drink name = env.get("TL_TEMPLATE_REQUEST_NAME", "")
+drink target = env.get("TL_TEMPLATE_REQUEST_FILE", "")
+drink written = fs.write_file_atomic(target, "Hello, " + name + "!\n")
+pour "Saved " + target

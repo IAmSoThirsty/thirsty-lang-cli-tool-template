@@ -1,0 +1,208 @@
+[
+  {
+    "schema": "FLS-1",
+    "id": "TL-CLI-0001",
+    "repository": "IAmSoThirsty/thirsty-lang-cli-tool-template",
+    "owner": "Thirsty",
+    "title": "Governed output",
+    "contract": "The guest prints a greeting only with stdout authorization.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CLI.DEFAULT-NAME",
+        "expected": "Runtime prints exactly Hello, world!",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.STDERR-PROGRESS",
+        "expected": "Progress stays on stderr while the guest emits the greeting.",
+        "mode": "offline"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-python-cli-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-python-cli-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CLI-0002",
+    "repository": "IAmSoThirsty/thirsty-lang-cli-tool-template",
+    "owner": "Thirsty",
+    "title": "Reusable command interface",
+    "contract": "Provide help, bounded configuration, name precedence, input errors and explicit prompting.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CLI.HELP",
+        "expected": "Lists greet and save.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.CONFIG-NAME",
+        "expected": "Config value is used without an override.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.ENV-OVERRIDES-CONFIG",
+        "expected": "Environment overrides config.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.FLAG-OVERRIDES-ENV",
+        "expected": "Flag overrides environment.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.UNKNOWN-FLAG",
+        "expected": "Invalid option exits 2.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.BAD-NAME",
+        "expected": "Invalid name exits 2.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.BAD-CONFIG",
+        "expected": "Invalid config exits 1.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.NONINTERACTIVE-PROMPT-REFUSED",
+        "expected": "Non-TTY prompt exits 2.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.INTERACTIVE-PROMPT",
+        "expected": "TTY receives prompt through stderr and uses input.",
+        "mode": "offline"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-python-cli-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-python-cli-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt"
+    ],
+    "retirement": null
+  },
+  {
+    "schema": "FLS-1",
+    "id": "TL-CLI-0003",
+    "repository": "IAmSoThirsty/thirsty-lang-cli-tool-template",
+    "owner": "Thirsty",
+    "title": "Governed file output",
+    "contract": "Atomically create or replace the authorized file, and leave files unchanged when output is denied.",
+    "source_refs": [
+      {
+        "kind": "release",
+        "ref": "TL0925-C1",
+        "locator": "FREEZE.json"
+      },
+      {
+        "kind": "source",
+        "ref": "clean-rebuild",
+        "locator": "tests/verify.py"
+      }
+    ],
+    "acceptance": [
+      {
+        "case_id": "PROD.CLI.PATH-REFUSED",
+        "expected": "Non-basename is rejected.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.CREATE",
+        "expected": "Exact expected greeting bytes are written.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.REPLACE",
+        "expected": "Authorized file is replaced atomically through the runtime.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.DENY-PRESERVES-EXISTING",
+        "expected": "Exit 2 and no stdout; existing bytes stay unchanged.",
+        "mode": "offline"
+      },
+      {
+        "case_id": "PROD.CLI.DENY-DOES-NOT-CREATE",
+        "expected": "Exit 2 and no stdout; no destination file is created.",
+        "mode": "offline"
+      }
+    ],
+    "status": "VERIFIED",
+    "platform_gates": [
+      {
+        "profile": "linux-python-cli-wheel",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/wheel-linux.txt"
+      },
+      {
+        "profile": "linux-python-cli-source-tag",
+        "required": true,
+        "result": "PASS",
+        "receipt_ref": "evidence/source-tag-linux.txt"
+      }
+    ],
+    "evidence_refs": [
+      "evidence/wheel-linux.txt",
+      "evidence/source-tag-linux.txt"
+    ],
+    "retirement": null
+  }
+]
